@@ -1,31 +1,44 @@
 # ousif-sdk-go
 
-> OUSIF Go SDK: gRPC client, message codec and connection management.
+> OUSIF Go SDK：连接器中台 Go 核心与客户端调用库。
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-## About OUSIF
+## 关于 OUSIF
 
-OUSIF (Open Unmanned Systems Interconnection Framework) is an open interconnection standard and connector hub for UAVs, UGVs, robots, USVs and urban infrastructure.
+OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。
 
-- International main site (GitHub): https://github.com/OUSIF-ose
-- China mirror (Gitee): https://gitee.com/calvinusys
+- GitHub: https://github.com/OUSIF-ose ｜ Gitee: https://gitee.com/calvinusys
+- 运行参考站点：https://152.136.39.242/ousif/
+- 交流与调研演示：http://43.136.64.97/
 
-> Repositories are hosted under the `OUSIF-ose` organization. Gitee mirrors remain under `calvinusys` pending a Gitee organization.
+## 本仓库定位
 
-## Role in the project group
-
-| Item | Value |
+| 项目 | 内容 |
 |---|---|
-| Layer | SDK |
-| Language / format | Go |
-| Owner SIG | SDK SIG |
-| License | Apache-2.0 |
+| 层级 | 开发者 SDK（Go） |
+| 责任 SIG | Protocol SIG / Adapter SIG |
+| 许可 | Apache-2.0 |
+| 成熟度 | Go 核心为规划方向；当前参考实现栈见站点 |
 
-## Contributing
+## 与运行中台的对应
 
-Contributions follow the CLA/DCO dual-track agreement. Code must pass unit tests, static analysis and security scanning before merge. Keep the GitHub and Gitee versions aligned through the mirror workflow.
+站点 v0.6.0 的运行环境是 Node.js 24 + React + SQLite WAL（单节点联调）。方案规划中的 Go 核心、PostgreSQL、EMQX、Kubernetes 与多租户集群**需要后续工程迁移与容量验收**，当前不代表已交付的生产能力。
 
-## License
+SDK 应围绕站点已实现的契约设计：
 
-See [LICENSE](LICENSE). Apache-2.0.
+- 设备身份与令牌鉴权；HTTPS JSON / WebSocket JSON / MQTT 5.0 桥 / Modbus TCP 只读桥
+- 遥测消息 `message_id`、`boot_id`、递增 `sequence` 与 UTC ISO 8601
+- 指令两阶段回执、幂等事务、控制租约代次、资源预留与任务时间窗
+
+## 协议口径（V1.0 草案）
+
+物模型三要素、能力分级 L1–L5（V1.0 到 L4）、六级 Topic 七通道、18 位设备编码。详见 `ousif-protocol-spec`。
+
+## 参与共建
+
+CLA/DCO 双轨；代码变更需单测、静态分析与安全扫描。开发者工具包：https://152.136.39.242/ousif/ousif-adapter-kit.zip 。GitHub/Gitee 通过镜像工作流对齐。
+
+## 许可
+
+Apache-2.0，见 [LICENSE](LICENSE)。
