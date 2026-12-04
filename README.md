@@ -37,7 +37,7 @@ SDK 应围绕站点已实现的契约设计：
 
 ## 参与共建
 
-CLA/DCO 双轨；代码变更需单测、静态分析与安全扫描。开发者工具包：https://152.136.39.242/ousif/ousif-adapter-kit.zip 。GitHub/Gitee 通过镜像工作流对齐。
+CLA/DCO 双轨；代码变更需单测、静态分析与安全扫描。开发者工具包：https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip 。GitHub/Gitee 通过镜像工作流对齐。
 
 ## 许可
 
