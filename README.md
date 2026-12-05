@@ -33,7 +33,7 @@ SDK 应围绕站点已实现的契约设计：
 
 ## 协议口径（V1.0 草案）
 
-物模型三要素、能力分级 L1–L5（V1.0 到 L4）、六级 Topic 七通道、18 位设备编码。详见 `ousif-protocol-spec`。
+功能簇由命令、属性、事件三要素组成；能力 Level 1–3、数据保护 L0–L3 与一致性认证 L1–L4 分别声明。南向目标 Topic 为 `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`；18 位编码（2+4+12）是待标准会议共识的内部互联标识，厂商 SN 与法定识别码作为受控别名／引用。详见 `ousif-protocol-spec`。
 
 ## 参与共建
 
@@ -52,7 +52,7 @@ Apache-2.0，见 [LICENSE](LICENSE)。
 
 **Current state:** The Go core is a planned direction. The running reference stack is Node.js 24 + React + SQLite WAL; PostgreSQL, EMQX, Kubernetes and multi-tenant clusters require future migration and capacity acceptance.
 **Contract to target:** device identity and token auth; HTTPS JSON / WebSocket JSON / MQTT 5 bridge / read-only Modbus TCP; telemetry `message_id`, `boot_id`, increasing `sequence` and UTC ISO 8601; two-phase receipts, idempotent transactions, lease generations, resource reservation and task time windows.
-**Protocol baseline (V1.0 draft):** three-part device model, L1–L5 capability levels, six-level topics / seven channels, 18-character device codes. See `ousif-protocol-spec`.
+**Protocol baseline (revised blueprint):** capability clusters comprise commands, attributes and events; capability Level 1–3, data-protection L0–L3 and conformance-certification L1–L4 are declared separately. The target southbound topic is `ousif/{tenant_id}/{device_type}/{device_id}/{message_type}/{direction}`. The 18-character code (2+4+12) is a candidate internal interconnection identifier subject to standards-meeting consensus; vendor serial numbers and statutory identifiers remain controlled aliases or references. See `ousif-protocol-spec`.
 **Toolkit:** [adapter kit v0.6.0](https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip).
 
 **Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
