@@ -42,3 +42,21 @@ CLA/DCO 双轨；代码变更需单测、静态分析与安全扫描。开发者
 ## 许可
 
 Apache-2.0，见 [LICENSE](LICENSE)。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF Go SDK repository: Go core and client library direction for the connector platform.
+
+**Current state:** The Go core is a planned direction. The running reference stack is Node.js 24 + React + SQLite WAL; PostgreSQL, EMQX, Kubernetes and multi-tenant clusters require future migration and capacity acceptance.
+**Contract to target:** device identity and token auth; HTTPS JSON / WebSocket JSON / MQTT 5 bridge / read-only Modbus TCP; telemetry `message_id`, `boot_id`, increasing `sequence` and UTC ISO 8601; two-phase receipts, idempotent transactions, lease generations, resource reservation and task time windows.
+**Protocol baseline (V1.0 draft):** three-part device model, L1–L5 capability levels, six-level topics / seven channels, 18-character device codes. See `ousif-protocol-spec`.
+**Toolkit:** [adapter kit v0.6.0](https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip).
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
